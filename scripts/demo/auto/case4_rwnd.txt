@@ -1,0 +1,17 @@
+# Case 4 – flow control (auto mode, human = B, bot = A).
+# Run the bot with --bot-len 30 and both sides with --time-limit 3 (see README).
+# B shrinks rwnd only by the bytes it received (Rule 1): 70, 40, 10 (small), then 0.
+# The bot respects the window (sends only 10 bytes into rwnd=10) and WAITs at rwnd=0 without penalty.
+# B, who closed the window, must send the window update: B stays silent, times out and loses 1 point.
+# Expected score change: B -1 (A 0 – -1 B).
+0 30 70 10
+10 60 40 10
+# small window: rwnd = 10
+20 90 10 10
+# zero window: rwnd = 0 -> bot A WAITs
+30 100 0 10
+# B does not answer within the time limit -> TIMEOUT, B -1, still B's turn
+pause 4
+# window update: rwnd = 50, the bot can send again
+40 100 50 10
+q

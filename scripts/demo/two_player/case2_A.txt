@@ -1,0 +1,9 @@
+# Case 2 – three duplicate ACKs (two-player, side A).
+# A continues with new data while B repeats ack=10; A retransmits seq=10 exactly after the 3rd duplicate.
+# Expected: no score change (A 0 – 0 B).
+0 0 100 10
+10 20 100 10
+20 25 100 10
+30 30 100 10
+# 3rd duplicate received -> fast retransmit of bytes 10–19
+10 35 100 10

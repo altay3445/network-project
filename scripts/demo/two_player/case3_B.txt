@@ -1,0 +1,12 @@
+# Case 3 – Go-Back-N (two-player, side B). B's ack advances only as retransmitted data arrives.
+# Expected: no score change (A 0 – 0 B).
+0 10 100 20
+20 10 100 5
+25 10 100 5
+30 10 100 5
+# accept the retransmission 10–19
+35 20 100 5
+# accept 20–29
+40 30 100 5
+# accept 30–39
+45 40 100 5

@@ -1,0 +1,513 @@
+Player A (server) listening on 127.0.0.1:63931 – waiting for Player B …
+Connected to 127.0.0.1:63932.
+=== TCP Game – you are Player A (server, human) vs B (human) – two-player mode ===
+Start: seq=0 ack=0 rwnd=100 on both sides · time limit 3s · A sends first
+Controls: 'seq ack rwnd len' (e.g. 10 20 100 5) sends a packet · E = ERROR · W = WAIT (only when your window is closed) · g = graph · s = score · h = history · q = quit
+Score: A 0 – 0 B
+[A] your move (3s) > 0 0 100 10
+
+--> move #1 A→B  seq=0 ack=0 rwnd=100 len=10
+    #  dir      seq   ack  rwnd  len  notes
+    1  A→B      0     0   100   10  
+Score: A 0 – 0 B
+
+--> move #2 B→A  seq=0 ack=10 rwnd=100 len=20
+    #  dir      seq   ack  rwnd  len  notes
+    1  A→B      0     0   100   10  
+    2  B→A      0    10   100   20  
+Score: A 0 – 0 B
+[A] your move (3s) > 10 20 100 10
+
+--> move #3 A→B  seq=10 ack=20 rwnd=100 len=10
+    #  dir      seq   ack  rwnd  len  notes
+    1  A→B      0     0   100   10  
+    2  B→A      0    10   100   20  
+    3  A→B     10    20   100   10  
+Score: A 0 – 0 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #4 B→A  seq=20 ack=20 rwnd=100 len=10
+    #  dir      seq   ack  rwnd  len  notes
+    1  A→B      0     0   100   10  
+    2  B→A      0    10   100   20  
+    3  A→B     10    20   100   10  
+    4  B→A     20    20   100   10  
+Score: A 0 – 0 B
+[A] your move (3s) > 20 30 100 10
+
+--> move #5 A→B  seq=20 ack=30 rwnd=100 len=10
+    #  dir      seq   ack  rwnd  len  notes
+    1  A→B      0     0   100   10  
+    2  B→A      0    10   100   20  
+    3  A→B     10    20   100   10  
+    4  B→A     20    20   100   10  
+    5  A→B     20    30   100   10  
+Score: A 0 – 0 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #6 B→A  seq=30 ack=20 rwnd=100 len=5
+    #  dir      seq   ack  rwnd  len  notes
+    1  A→B      0     0   100   10  
+    2  B→A      0    10   100   20  
+    3  A→B     10    20   100   10  
+    4  B→A     20    20   100   10  
+    5  A→B     20    30   100   10  
+    6  B→A     30    20   100    5  
+Score: A 0 – 0 B
+[A] your move (3s) > 30 35 100 10
+
+--> move #7 A→B  seq=30 ack=35 rwnd=100 len=10
+    #  dir      seq   ack  rwnd  len  notes
+    1  A→B      0     0   100   10  
+    2  B→A      0    10   100   20  
+    3  A→B     10    20   100   10  
+    4  B→A     20    20   100   10  
+    5  A→B     20    30   100   10  
+    6  B→A     30    20   100    5  
+    7  A→B     30    35   100   10  
+Score: A 0 – 0 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #8 B→A  seq=35 ack=20 rwnd=100 len=5
+    #  dir      seq   ack  rwnd  len  notes
+    1  A→B      0     0   100   10  
+    2  B→A      0    10   100   20  
+    3  A→B     10    20   100   10  
+    4  B→A     20    20   100   10  
+    5  A→B     20    30   100   10  
+    6  B→A     30    20   100    5  
+    7  A→B     30    35   100   10  
+    8  B→A     35    20   100    5  
+Score: A 0 – 0 B
+[A] your move (3s) > 40 40 100 10
+
+--> move #9 A→B  seq=40 ack=40 rwnd=100 len=10
+    #  dir      seq   ack  rwnd  len  notes
+    2  B→A      0    10   100   20  
+    3  A→B     10    20   100   10  
+    4  B→A     20    20   100   10  
+    5  A→B     20    30   100   10  
+    6  B→A     30    20   100    5  
+    7  A→B     30    35   100   10  
+    8  B→A     35    20   100    5  
+    9  A→B     40    40   100   10  
+Score: A 0 – 0 B
+
+--> move #10 B→A  seq=40 ack=20 rwnd=100 len=5
+    #  dir      seq   ack  rwnd  len  notes
+    3  A→B     10    20   100   10  
+    4  B→A     20    20   100   10  
+    5  A→B     20    30   100   10  
+    6  B→A     30    20   100    5  
+    7  A→B     30    35   100   10  
+    8  B→A     35    20   100    5  
+    9  A→B     40    40   100   10  
+   10  B→A     40    20   100    5  
+Score: A 0 – 0 B
+[A] your move (3s) > 20 45 100 10
+
+--> move #11 A→B  seq=20 ack=45 rwnd=100 len=10
+    #  dir      seq   ack  rwnd  len  notes
+    4  B→A     20    20   100   10  
+    5  A→B     20    30   100   10  
+    6  B→A     30    20   100    5  
+    7  A→B     30    35   100   10  
+    8  B→A     35    20   100    5  
+    9  A→B     40    40   100   10  
+   10  B→A     40    20   100    5  
+   11  A→B     20    45   100   10  
+Score: A 0 – 0 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #12 B→A  seq=45 ack=30 rwnd=100 len=5
+    #  dir      seq   ack  rwnd  len  notes
+    5  A→B     20    30   100   10  
+    6  B→A     30    20   100    5  
+    7  A→B     30    35   100   10  
+    8  B→A     35    20   100    5  
+    9  A→B     40    40   100   10  
+   10  B→A     40    20   100    5  
+   11  A→B     20    45   100   10  
+   12  B→A     45    30   100    5  
+Score: A 0 – 0 B
+[A] your move (3s) > 30 50 100 10
+
+--> move #13 A→B  seq=30 ack=50 rwnd=100 len=10
+    #  dir      seq   ack  rwnd  len  notes
+    6  B→A     30    20   100    5  
+    7  A→B     30    35   100   10  
+    8  B→A     35    20   100    5  
+    9  A→B     40    40   100   10  
+   10  B→A     40    20   100    5  
+   11  A→B     20    45   100   10  
+   12  B→A     45    30   100    5  
+   13  A→B     30    50   100   10  
+Score: A 0 – 0 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #14 B→A  seq=50 ack=40 rwnd=100 len=5
+    #  dir      seq   ack  rwnd  len  notes
+    7  A→B     30    35   100   10  
+    8  B→A     35    20   100    5  
+    9  A→B     40    40   100   10  
+   10  B→A     40    20   100    5  
+   11  A→B     20    45   100   10  
+   12  B→A     45    30   100    5  
+   13  A→B     30    50   100   10  
+   14  B→A     50    40   100    5  
+Score: A 0 – 0 B
+[A] your move (3s) > 40 55 100 10
+
+--> move #15 A→B  seq=40 ack=55 rwnd=100 len=10
+    #  dir      seq   ack  rwnd  len  notes
+    8  B→A     35    20   100    5  
+    9  A→B     40    40   100   10  
+   10  B→A     40    20   100    5  
+   11  A→B     20    45   100   10  
+   12  B→A     45    30   100    5  
+   13  A→B     30    50   100   10  
+   14  B→A     50    40   100    5  
+   15  A→B     40    55   100   10  
+Score: A 0 – 0 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #16 B→A  seq=55 ack=50 rwnd=100 len=5
+    #  dir      seq   ack  rwnd  len  notes
+    9  A→B     40    40   100   10  
+   10  B→A     40    20   100    5  
+   11  A→B     20    45   100   10  
+   12  B→A     45    30   100    5  
+   13  A→B     30    50   100   10  
+   14  B→A     50    40   100    5  
+   15  A→B     40    55   100   10  
+   16  B→A     55    50   100    5  
+Score: A 0 – 0 B
+[A] your move (3s) > 50 60 100 80
+
+--> move #17 A→B  seq=50 ack=60 rwnd=100 len=80
+    #  dir      seq   ack  rwnd  len  notes
+   10  B→A     40    20   100    5  
+   11  A→B     20    45   100   10  
+   12  B→A     45    30   100    5  
+   13  A→B     30    50   100   10  
+   14  B→A     50    40   100    5  
+   15  A→B     40    55   100   10  
+   16  B→A     55    50   100    5  
+   17  A→B     50    60   100   80  
+Score: A 0 – 0 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #18 B→A  seq=60 ack=130 rwnd=20 len=10
+    #  dir      seq   ack  rwnd  len  notes
+   11  A→B     20    45   100   10  
+   12  B→A     45    30   100    5  
+   13  A→B     30    50   100   10  
+   14  B→A     50    40   100    5  
+   15  A→B     40    55   100   10  
+   16  B→A     55    50   100    5  
+   17  A→B     50    60   100   80  
+   18  B→A     60   130    20   10  
+Score: A 0 – 0 B
+[A] your move (3s) > 130 70 100 20
+
+--> move #19 A→B  seq=130 ack=70 rwnd=100 len=20
+    #  dir      seq   ack  rwnd  len  notes
+   12  B→A     45    30   100    5  
+   13  A→B     30    50   100   10  
+   14  B→A     50    40   100    5  
+   15  A→B     40    55   100   10  
+   16  B→A     55    50   100    5  
+   17  A→B     50    60   100   80  
+   18  B→A     60   130    20   10  
+   19  A→B    130    70   100   20  
+Score: A 0 – 0 B
+
+--> move #20 B→A  seq=70 ack=150 rwnd=0 len=10
+    #  dir      seq   ack  rwnd  len  notes
+   13  A→B     30    50   100   10  
+   14  B→A     50    40   100    5  
+   15  A→B     40    55   100   10  
+   16  B→A     55    50   100    5  
+   17  A→B     50    60   100   80  
+   18  B→A     60   130    20   10  
+   19  A→B    130    70   100   20  
+   20  B→A     70   150     0   10  
+Score: A 0 – 0 B
+[A] your move (3s) > 
+Time is up, but A's usable window is closed – A cannot send, so WAIT is sent automatically (no penalty).
+
+--> move #21 A→B  WAIT
+    #  dir      seq   ack  rwnd  len  notes
+   14  B→A     50    40   100    5  
+   15  A→B     40    55   100   10  
+   16  B→A     55    50   100    5  
+   17  A→B     50    60   100   80  
+   18  B→A     60   130    20   10  
+   19  A→B    130    70   100   20  
+   20  B→A     70   150     0   10  
+   21  A→B           WAIT            
+Score: A 0 – 0 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #22 B  TIMEOUT
+*** Time limit exceeded: B must send and did not respond in time. B loses 1 point; it is still B's turn.
+    #  dir      seq   ack  rwnd  len  notes
+   15  A→B     40    55   100   10  
+   16  B→A     55    50   100    5  
+   17  A→B     50    60   100   80  
+   18  B→A     60   130    20   10  
+   19  A→B    130    70   100   20  
+   20  B→A     70   150     0   10  
+   21  A→B           WAIT            
+   22  B            TIMEOUT          timeout: B −1
+Score: A 0 – -1 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #23 B→A  seq=80 ack=150 rwnd=60 len=10
+    #  dir      seq   ack  rwnd  len  notes
+   16  B→A     55    50   100    5  
+   17  A→B     50    60   100   80  
+   18  B→A     60   130    20   10  
+   19  A→B    130    70   100   20  
+   20  B→A     70   150     0   10  
+   21  A→B           WAIT            
+   22  B            TIMEOUT          timeout: B −1
+   23  B→A     80   150    60   10  
+Score: A 0 – -1 B
+[A] your move (3s) > 150 90 100 10
+
+--> move #24 A→B  seq=150 ack=90 rwnd=100 len=10
+    #  dir      seq   ack  rwnd  len  notes
+   17  A→B     50    60   100   80  
+   18  B→A     60   130    20   10  
+   19  A→B    130    70   100   20  
+   20  B→A     70   150     0   10  
+   21  A→B           WAIT            
+   22  B            TIMEOUT          timeout: B −1
+   23  B→A     80   150    60   10  
+   24  A→B    150    90   100   10  
+Score: A 0 – -1 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #25 B→A  seq=90 ack=170 rwnd=60 len=10
+    #  dir      seq   ack  rwnd  len  notes
+   18  B→A     60   130    20   10  
+   19  A→B    130    70   100   20  
+   20  B→A     70   150     0   10  
+   21  A→B           WAIT            
+   22  B            TIMEOUT          timeout: B −1
+   23  B→A     80   150    60   10  
+   24  A→B    150    90   100   10  
+   25  B→A     90   170    60   10  
+Score: A 0 – -1 B
+[A] your move (3s) > E
+
+--> move #26 A→B  ERROR
+************************************************************************
+*** Scenario 1 – A caught the error: packet #25 from B was impossible. A gains 1 point. Reason: check 4 (acknowledgment): ack=170 acknowledges bytes B never received in order; highest possible ack is 160 (possible acks: 150, 160). Cancelled: #25. B sends again from the last valid state.
+************************************************************************
+    #  dir      seq   ack  rwnd  len  notes
+   19  A→B    130    70   100   20  
+   20  B→A     70   150     0   10  
+   21  A→B           WAIT            
+   22  B            TIMEOUT          timeout: B −1
+   23  B→A     80   150    60   10  
+   24  A→B    150    90   100   10  
+   25  B→A     90   170    60   10  (cancelled) IMPOSSIBLE
+   26  A→B           ERROR           Scenario 1: A +1
+Score: A 1 – -1 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #27 B→A  seq=90 ack=160 rwnd=60 len=10
+    #  dir      seq   ack  rwnd  len  notes
+   20  B→A     70   150     0   10  
+   21  A→B           WAIT            
+   22  B            TIMEOUT          timeout: B −1
+   23  B→A     80   150    60   10  
+   24  A→B    150    90   100   10  
+   25  B→A     90   170    60   10  (cancelled) IMPOSSIBLE
+   26  A→B           ERROR           Scenario 1: A +1
+   27  B→A     90   160    60   10  
+Score: A 1 – -1 B
+[A] your move (3s) > E
+
+--> move #28 A→B  ERROR
+************************************************************************
+*** Wrong ERROR by A: no impossible packet was sent. A loses 1 point; the ERROR is void and A must now send a proper packet.
+************************************************************************
+    #  dir      seq   ack  rwnd  len  notes
+   21  A→B           WAIT            
+   22  B            TIMEOUT          timeout: B −1
+   23  B→A     80   150    60   10  
+   24  A→B    150    90   100   10  
+   25  B→A     90   170    60   10  (cancelled) IMPOSSIBLE
+   26  A→B           ERROR           Scenario 1: A +1
+   27  B→A     90   160    60   10  
+   28  A→B           ERROR           wrong ERROR: A −1
+Score: A 0 – -1 B
+[A] your move (3s) > 160 100 100 10
+
+--> move #29 A→B  seq=160 ack=100 rwnd=100 len=10
+    #  dir      seq   ack  rwnd  len  notes
+   22  B            TIMEOUT          timeout: B −1
+   23  B→A     80   150    60   10  
+   24  A→B    150    90   100   10  
+   25  B→A     90   170    60   10  (cancelled) IMPOSSIBLE
+   26  A→B           ERROR           Scenario 1: A +1
+   27  B→A     90   160    60   10  
+   28  A→B           ERROR           wrong ERROR: A −1
+   29  A→B    160   100   100   10  
+Score: A 0 – -1 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #30 B→A  seq=100 ack=170 rwnd=30 len=10
+    #  dir      seq   ack  rwnd  len  notes
+   23  B→A     80   150    60   10  
+   24  A→B    150    90   100   10  
+   25  B→A     90   170    60   10  (cancelled) IMPOSSIBLE
+   26  A→B           ERROR           Scenario 1: A +1
+   27  B→A     90   160    60   10  
+   28  A→B           ERROR           wrong ERROR: A −1
+   29  A→B    160   100   100   10  
+   30  B→A    100   170    30   10  
+Score: A 0 – -1 B
+[A] your move (3s) > 170 110 100 10
+
+--> move #31 A→B  seq=170 ack=110 rwnd=100 len=10
+    #  dir      seq   ack  rwnd  len  notes
+   24  A→B    150    90   100   10  
+   25  B→A     90   170    60   10  (cancelled) IMPOSSIBLE
+   26  A→B           ERROR           Scenario 1: A +1
+   27  B→A     90   160    60   10  
+   28  A→B           ERROR           wrong ERROR: A −1
+   29  A→B    160   100   100   10  
+   30  B→A    100   170    30   10  
+   31  A→B    170   110   100   10  
+Score: A 0 – -1 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #32 B→A  ERROR
+************************************************************************
+*** Scenario 2 – A missed the error and B reported it: packet #30 from B was impossible. B gains 1 point. Reason: check 5 (rwnd): rwnd 30 < 50: B's rwnd was 60 and it received 10 bytes. Cancelled: #30–#31. B sends again from the last valid state.
+************************************************************************
+    #  dir      seq   ack  rwnd  len  notes
+   25  B→A     90   170    60   10  (cancelled) IMPOSSIBLE
+   26  A→B           ERROR           Scenario 1: A +1
+   27  B→A     90   160    60   10  
+   28  A→B           ERROR           wrong ERROR: A −1
+   29  A→B    160   100   100   10  
+   30  B→A    100   170    30   10  (cancelled) IMPOSSIBLE
+   31  A→B    170   110   100   10  (cancelled)
+   32  B→A           ERROR           Scenario 2: B +1
+Score: A 0 – 0 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #33 B→A  seq=100 ack=170 rwnd=60 len=10
+    #  dir      seq   ack  rwnd  len  notes
+   26  A→B           ERROR           Scenario 1: A +1
+   27  B→A     90   160    60   10  
+   28  A→B           ERROR           wrong ERROR: A −1
+   29  A→B    160   100   100   10  
+   30  B→A    100   170    30   10  (cancelled) IMPOSSIBLE
+   31  A→B    170   110   100   10  (cancelled)
+   32  B→A           ERROR           Scenario 2: B +1
+   33  B→A    100   170    60   10  
+Score: A 0 – 0 B
+[A] your move (3s) > 170 105 100 10
+
+--> move #34 A→B  seq=170 ack=105 rwnd=100 len=10
+    #  dir      seq   ack  rwnd  len  notes
+   27  B→A     90   160    60   10  
+   28  A→B           ERROR           wrong ERROR: A −1
+   29  A→B    160   100   100   10  
+   30  B→A    100   170    30   10  (cancelled) IMPOSSIBLE
+   31  A→B    170   110   100   10  (cancelled)
+   32  B→A           ERROR           Scenario 2: B +1
+   33  B→A    100   170    60   10  
+   34  A→B    170   105   100   10  
+Score: A 0 – 0 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #35 B→A  seq=110 ack=180 rwnd=60 len=10
+    #  dir      seq   ack  rwnd  len  notes
+   28  A→B           ERROR           wrong ERROR: A −1
+   29  A→B    160   100   100   10  
+   30  B→A    100   170    30   10  (cancelled) IMPOSSIBLE
+   31  A→B    170   110   100   10  (cancelled)
+   32  B→A           ERROR           Scenario 2: B +1
+   33  B→A    100   170    60   10  
+   34  A→B    170   105   100   10  
+   35  B→A    110   180    60   10  
+Score: A 0 – 0 B
+[A] your move (3s) > 180 120 100 10
+
+--> move #36 A→B  seq=180 ack=120 rwnd=100 len=10
+************************************************************************
+*** Scenario 3 – nobody noticed: packet #34 from A was impossible. A and B both lose 1 point. Reason: check 4 (acknowledgment): ack=105 is not on a packet boundary of the in-order data (possible acks: 100, 110). Cancelled: #34–#36. A sends again from the last valid state.
+************************************************************************
+    #  dir      seq   ack  rwnd  len  notes
+   29  A→B    160   100   100   10  
+   30  B→A    100   170    30   10  (cancelled) IMPOSSIBLE
+   31  A→B    170   110   100   10  (cancelled)
+   32  B→A           ERROR           Scenario 2: B +1
+   33  B→A    100   170    60   10  
+   34  A→B    170   105   100   10  (cancelled) IMPOSSIBLE
+   35  B→A    110   180    60   10  (cancelled)
+   36  A→B    180   120   100   10  (cancelled) Scenario 3: A −1, B −1
+Score: A -1 – -1 B
+[A] your move (3s) > 170 110 100 10
+
+--> move #37 A→B  seq=170 ack=110 rwnd=100 len=10
+    #  dir      seq   ack  rwnd  len  notes
+   30  B→A    100   170    30   10  (cancelled) IMPOSSIBLE
+   31  A→B    170   110   100   10  (cancelled)
+   32  B→A           ERROR           Scenario 2: B +1
+   33  B→A    100   170    60   10  
+   34  A→B    170   105   100   10  (cancelled) IMPOSSIBLE
+   35  B→A    110   180    60   10  (cancelled)
+   36  A→B    180   120   100   10  (cancelled) Scenario 3: A −1, B −1
+   37  A→B    170   110   100   10  
+Score: A -1 – -1 B
+[A] waiting for B … (g/s/h/q available) > 
+--> move #38 B→A  seq=110 ack=180 rwnd=60 len=10
+    #  dir      seq   ack  rwnd  len  notes
+   31  A→B    170   110   100   10  (cancelled)
+   32  B→A           ERROR           Scenario 2: B +1
+   33  B→A    100   170    60   10  
+   34  A→B    170   105   100   10  (cancelled) IMPOSSIBLE
+   35  B→A    110   180    60   10  (cancelled)
+   36  A→B    180   120   100   10  (cancelled) Scenario 3: A −1, B −1
+   37  A→B    170   110   100   10  
+   38  B→A    110   180    60   10  
+Score: A -1 – -1 B
+[A] your move (3s) > q
+A quits.
+
+=== Game over ===
+    #  dir      seq   ack  rwnd  len  notes
+    1  A→B      0     0   100   10  
+    2  B→A      0    10   100   20  
+    3  A→B     10    20   100   10  
+    4  B→A     20    20   100   10  
+    5  A→B     20    30   100   10  
+    6  B→A     30    20   100    5  
+    7  A→B     30    35   100   10  
+    8  B→A     35    20   100    5  
+    9  A→B     40    40   100   10  
+   10  B→A     40    20   100    5  
+   11  A→B     20    45   100   10  
+   12  B→A     45    30   100    5  
+   13  A→B     30    50   100   10  
+   14  B→A     50    40   100    5  
+   15  A→B     40    55   100   10  
+   16  B→A     55    50   100    5  
+   17  A→B     50    60   100   80  
+   18  B→A     60   130    20   10  
+   19  A→B    130    70   100   20  
+   20  B→A     70   150     0   10  
+   21  A→B           WAIT            
+   22  B            TIMEOUT          timeout: B −1
+   23  B→A     80   150    60   10  
+   24  A→B    150    90   100   10  
+   25  B→A     90   170    60   10  (cancelled) IMPOSSIBLE
+   26  A→B           ERROR           Scenario 1: A +1
+   27  B→A     90   160    60   10  
+   28  A→B           ERROR           wrong ERROR: A −1
+   29  A→B    160   100   100   10  
+   30  B→A    100   170    30   10  (cancelled) IMPOSSIBLE
+   31  A→B    170   110   100   10  (cancelled)
+   32  B→A           ERROR           Scenario 2: B +1
+   33  B→A    100   170    60   10  
+   34  A→B    170   105   100   10  (cancelled) IMPOSSIBLE
+   35  B→A    110   180    60   10  (cancelled)
+   36  A→B    180   120   100   10  (cancelled) Scenario 3: A −1, B −1
+   37  A→B    170   110   100   10  
+   38  B→A    110   180    60   10  
+FINAL SCORE: A -1 – -1 B
+Timeline saved: /Users/altayaydogan/Desktop/network-project/docs/sample_run/timeline_A_20261127_165120.png
+Log saved: /Users/altayaydogan/Desktop/network-project/docs/sample_run/game_A_20261127_165120.json and /Users/altayaydogan/Desktop/network-project/docs/sample_run/game_A_20261127_165120.log

@@ -1,0 +1,11 @@
+# Case 4 – flow control (two-player, side B). Run both sides with --time-limit 3.
+# Expected: B -1 (A 0 – -1 B).
+# received 80 bytes -> rwnd may shrink to 20
+0 80 20 10
+# received 20 more -> rwnd = 0 closes the window
+10 100 0 10
+# B must send the window update but stays silent -> TIMEOUT, B -1
+pause 4
+# window update rwnd = 60
+20 100 60 10
+q

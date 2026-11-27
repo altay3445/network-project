@@ -1,0 +1,4 @@
+# Case 6 – missed error: NOT testable in auto mode.
+# The bot catches every impossible packet (so the human's error is never "missed"), and with
+# --traps off it never sends one itself. Case 6 is covered by two_player/case6_A.txt + case6_B.txt.
+q

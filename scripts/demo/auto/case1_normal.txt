@@ -1,0 +1,6 @@
+# Case 1 – normal data exchange (auto mode, human = B, bot = A).
+# Both sides send valid packets in turn; seq/ack/rwnd advance. Expected score change: none (A 0 – 0 B).
+0 10 100 20
+20 20 100 20
+40 30 100 10
+q

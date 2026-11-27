@@ -1,0 +1,12 @@
+# Case 2 – three duplicate ACKs (auto mode, human = B, bot = A).
+# B pretends A's bytes 10–19 were lost and repeats ack=10 three times (valid, 0 points).
+# The bot must retransmit seq=10 right after the 3rd duplicate, not earlier, not later.
+# Expected score change: none (A 0 – 0 B).
+0 10 100 20
+# B pretends packet #3 (seq=10) was lost: dup #1
+20 10 100 5
+# packet #5 is out of order for B: dup #2
+25 10 100 5
+# dup #3 -> bot A now sends seq=10 (fast retransmit)
+30 10 100 5
+q

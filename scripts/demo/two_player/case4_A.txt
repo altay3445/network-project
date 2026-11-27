@@ -1,0 +1,11 @@
+# Case 4 – flow control (two-player, side A). Run both sides with --time-limit 3.
+# A sends 80 bytes; B advertises the small window rwnd=20 and A fills exactly that window.
+# When B advertises rwnd=0, A cannot send: A's timer runs out and WAIT is sent automatically (no penalty).
+# Expected: B -1 for not sending the window update in time (A 0 – -1 B).
+0 0 100 80
+# small window: only 20 bytes allowed (80–99)
+80 10 100 20
+# rwnd = 0: stay silent -> automatic WAIT, no penalty for A
+pause 4
+# window re-opened (rwnd = 60)
+100 30 100 10

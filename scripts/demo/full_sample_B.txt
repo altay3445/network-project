@@ -1,0 +1,30 @@
+# Full sample run (two-player mode, side B) – covers all six graded cases in one game.
+# Run both sides with --time-limit 3. Expected final score: A -1 – -1 B.
+# --- Case 1 ---
+0 10 100 20
+20 20 100 10
+# --- Case 2: pretend loss of A's bytes 20–29: ack=20 three more times ---
+30 20 100 5
+35 20 100 5
+40 20 100 5
+# --- Case 3: ack advances only as retransmitted data arrives ---
+45 30 100 5
+50 40 100 5
+55 50 100 5
+# --- Case 4: received 80 bytes -> small window rwnd=20; then rwnd=0 ---
+60 130 20 10
+70 150 0 10
+# B closed the window and must send the window update, but stays silent -> TIMEOUT, B -1
+pause 4
+80 150 60 10
+# --- Case 5: impossible ack=170 (A only sent up to byte 159) ---
+90 170 60 10
+# after the rollback B sends again
+90 160 60 10
+# --- Case 6 / Scenario 2: rwnd 30 < 50 is impossible ---
+100 170 30 10
+E
+100 170 60 10
+# --- Case 6 / Scenario 3: B misses A's impossible ack=105 and answers normally ---
+110 180 60 10
+110 180 60 10

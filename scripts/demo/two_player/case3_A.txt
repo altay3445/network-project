@@ -1,0 +1,12 @@
+# Case 3 – Go-Back-N (two-player, side A) – the 11-packet example of the assignment, continued.
+# After the fast retransmit A re-sends 20–29 and 30–39 (one packet per turn).
+# Expected: no score change (A 0 – 0 B).
+0 0 100 10
+10 20 100 10
+20 25 100 10
+30 30 100 10
+10 35 100 10
+# Go-Back-N: re-send 20–29, then 30–39
+20 40 100 10
+30 45 100 10
+q

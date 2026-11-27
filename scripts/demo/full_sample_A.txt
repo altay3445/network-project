@@ -1,0 +1,32 @@
+# Full sample run (two-player mode, side A) – covers all six graded cases in one game.
+# Run both sides with --time-limit 3. Expected final score: A -1 – -1 B.
+# --- Case 1: normal data exchange ---
+0 0 100 10
+10 20 100 10
+# --- Case 2: three duplicate ACKs (B pretends bytes 20–29 were lost) ---
+20 30 100 10
+30 35 100 10
+40 40 100 10
+# --- Case 3: fast retransmit after the 3rd duplicate, then Go-Back-N ---
+20 45 100 10
+30 50 100 10
+40 55 100 10
+# --- Case 4: flow control – small rwnd (20), then rwnd = 0 ---
+50 60 100 80
+130 70 100 20
+# rwnd = 0: A cannot send, its timer expires -> automatic WAIT, no penalty
+pause 4
+150 90 100 10
+# --- Case 5: B's ack=170 acknowledges unsent bytes -> ERROR (Scenario 1, A +1) ---
+E
+# wrong ERROR against B's valid packet (A -1)
+E
+160 100 100 10
+# --- Case 6: Scenario 2 (B's rwnd 30 is impossible, A misses it, B reports) ---
+170 110 100 10
+# --- Case 6: Scenario 3 (A's ack=105 is impossible, nobody reports it) ---
+170 105 100 10
+180 120 100 10
+# resume from the last valid state
+170 110 100 10
+q

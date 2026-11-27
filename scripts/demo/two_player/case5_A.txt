@@ -1,0 +1,10 @@
+# Case 5 – declaring ERROR (two-player, side A) – the slide example.
+# A sends rwnd=50 although it may only shrink to 80 -> B answers ERROR (Scenario 1): B +1.
+# Then B sends a wrong ERROR against a valid packet: B -1.
+# Expected: B +1, then B -1 (A 0 – 0 B).
+0 0 100 10
+# impossible: rwnd 50 < 80
+10 20 50 10
+# A sends again from the last valid state
+10 20 80 10
+q

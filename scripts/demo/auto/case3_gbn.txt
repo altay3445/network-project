@@ -1,0 +1,17 @@
+# Case 3 – Go-Back-N (auto mode, human = B, bot = A).
+# After the 3rd duplicate ACK the bot re-sends 10–19, then 20–29 and 30–39 again (one per turn);
+# B's ack advances only as the retransmitted packets arrive: 20, 30, 40.
+# Expected score change: none (A 0 – 0 B).
+0 10 100 20
+20 10 100 5
+25 10 100 5
+30 10 100 5
+# bot retransmitted 10–19: accept it
+35 20 100 5
+# bot re-sent 20–29 (Go-Back-N)
+40 30 100 5
+# bot re-sent 30–39
+45 40 100 5
+# bot continues with new data 40–49
+50 50 100 5
+q

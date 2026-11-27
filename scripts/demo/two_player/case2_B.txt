@@ -1,0 +1,10 @@
+# Case 2 – three duplicate ACKs (two-player, side B). B pretends packet #3 was lost.
+# Expected: no score change (A 0 – 0 B).
+0 10 100 20
+# dup #1 (pretended loss of seq=10)
+20 10 100 5
+# dup #2 (packet seq=20 is out of order)
+25 10 100 5
+# dup #3
+30 10 100 5
+q

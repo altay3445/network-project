@@ -1,0 +1,4 @@
+# Case 1 – normal data exchange (two-player, side B). Expected: no score change (A 0 – 0 B).
+0 10 100 20
+20 20 100 10
+30 30 100 10
