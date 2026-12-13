@@ -23,7 +23,7 @@ class SideState:
     my_rwnd: int = INITIAL_RWND   # rwnd this side last advertised
     peer_ack: int = 0          # ack in the latest packet received from the peer
     peer_rwnd: int = INITIAL_RWND  # rwnd in the latest packet received from the peer
-    ack_count: int = 1         # how often snd_base has been received as ack (first time = 1)
+    ack_count: int = 0         # how often snd_base has been received as ack (0 = not received yet)
     fast_retx_pending: bool = False  # True after the 3rd duplicate ACK until the retransmission
     received_since_last_send: list = field(default_factory=list)  # list[Packet]
 
@@ -113,6 +113,11 @@ def apply_receive(receiver: SideState, p: Packet) -> None:
     if p.ack > receiver.snd_base:
         # New data acknowledged: the window slides.
         receiver.snd_base = p.ack
+        receiver.ack_count = 1
+    elif p.ack == receiver.snd_base and receiver.ack_count == 0:
+        # First time this ack is received at all (only possible for ack 0 at the start: the
+        # initial state ack=0 was never received). It is the original ack, not a duplicate,
+        # so a lost first packet also needs the same ack four times before fast retransmit.
         receiver.ack_count = 1
     elif p.ack == receiver.snd_base and receiver.snd_max > receiver.snd_base:
         # Same ack again while data is outstanding = duplicate ACK. The assignment says

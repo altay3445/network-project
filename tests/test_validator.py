@@ -10,7 +10,7 @@ from tcpgame.validator import Impossible, Valid
 # expected sender/receiver state after each packet of the worked example:
 # (side, snd_base, snd_next, rcv_next, ack_count, fast_retx_pending)
 EXPECTED = [
-    [("A", 0, 10, 0, 1, False), ("B", 0, 0, 0, 1, False)],
+    [("A", 0, 10, 0, 0, False), ("B", 0, 0, 0, 1, False)],
     [("B", 0, 20, 10, 1, False), ("A", 10, 10, 0, 1, False)],
     [("A", 10, 20, 20, 1, False), ("B", 20, 20, 10, 1, False)],
     [("B", 20, 25, 10, 1, False), ("A", 10, 20, 20, 2, False)],
@@ -155,3 +155,32 @@ def test_fast_retransmit_needs_four_identical_acks():
     assert e.sides["A"].ack_count == 3 and not e.sides["A"].fast_retx_pending
     e = state_before(9)
     assert e.sides["A"].fast_retx_pending
+
+
+def test_first_packet_lost_needs_four_identical_acks():
+    # B pretends A's very first packet was lost: A has never received ack 0 before, so B's
+    # first ack=0 is the original and three more are needed ("received four times").
+    e, _ = play([("A", P("0 0 100 10")), ("B", P("0 0 100 10")),
+                 ("A", P("10 10 100 10")), ("B", P("10 0 100 10")),
+                 ("A", P("20 20 100 10")), ("B", P("20 0 100 10"))])
+    assert e.pending is None
+    assert e.sides["A"].ack_count == 3 and not e.sides["A"].fast_retx_pending
+    assert isinstance(e.check("A", P("30 30 100 10")), Valid)       # new data still allowed
+    assert e.check("A", P("0 30 100 10")).check == 2                # retransmission too early
+    e.apply_move("A", P("30 30 100 10"))
+    e.apply_move("B", P("30 0 100 10"))                              # 3rd duplicate
+    assert e.sides["A"].fast_retx_pending
+    assert e.check("A", P("40 40 100 10")).check == 2               # too late
+    assert isinstance(e.check("A", P("0 40 100 10")), Valid)        # fast retransmit now
+
+
+def test_first_packet_of_b_lost_needs_four_identical_acks():
+    # A pretends B's first packet was lost. B already received ack 0 in A's packet #1
+    # (the original), so A's three repeats of ack 0 are the three duplicates.
+    e, _ = play([("A", P("0 0 100 10")), ("B", P("0 10 100 10")),
+                 ("A", P("10 0 100 10")), ("B", P("10 20 100 10")),
+                 ("A", P("20 0 100 10")), ("B", P("20 30 100 10"))])
+    assert not e.sides["B"].fast_retx_pending
+    e.apply_move("A", P("30 0 100 10"))                              # 3rd duplicate
+    assert e.pending is None and e.sides["B"].fast_retx_pending
+    assert isinstance(e.check("B", P("0 40 100 10")), Valid)
