@@ -123,8 +123,6 @@ tcpgame/
 - **rwnd = 0:** the side that cannot send WAITs without penalty. The side that closed the window
   must send the window update and gets the time penalty if it does not.
 
-See `docs/report.pdf` for the full report.
-
 ## Building the submission
 
 ```bash

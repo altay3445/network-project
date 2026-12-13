@@ -46,3 +46,22 @@ def test_arrow_points_to_the_receiver():
         assert img.size == (300, 56)
         end = [img.getpixel((x, 45))[3] for x in (range(285, 300) if to_right else range(0, 15))]
         assert max(end) > 200       # the head is at the lower end, on the receiver's side
+
+
+def test_window_survives_a_state_that_arrives_before_it_is_on_the_screen():
+    """The canvas is 1 pixel wide until then; drawing on it once froze the window for the whole game."""
+    import tkinter
+    from tcpgame.gui import GameWindow
+    try:
+        w = GameWindow(lambda line: None, "B")
+    except tkinter.TclError:
+        pytest.skip("no display")
+    try:
+        e, _ = play([("A", P("0 0 100 10"))])
+        w.publish(build_state(e, "B", "human", "human", 60, []), 60)
+        w._tick()
+        w.root.update()
+        assert w.send["state"] == "normal"      # B's turn: the form is open
+        assert w.top.find_all() and w.canvas.find_all()
+    finally:
+        w.root.destroy()

@@ -375,6 +375,7 @@ class GameWindow:
         return self.result
 
     def _tick(self) -> None:
+        self.root.after(50, self._tick)     # first, so that a drawing error can never freeze the window
         while True:
             try:
                 item = self.inbox.get_nowait()
@@ -385,7 +386,6 @@ class GameWindow:
             else:
                 self.show(*item)
         self._draw_clock()
-        self.root.after(50, self._tick)
 
     def _game_ended(self) -> None:
         self.ended = True
@@ -471,6 +471,8 @@ class GameWindow:
         c, s, f = self.top, self.state, self.font
         c.delete("all")
         w, margin = self._lanes()
+        if w < self.px(100):        # not on the screen yet; <Configure> draws it with the real size
+            return
         bw, bh, top = min(self.px(200), 2 * margin - self.px(12)), self.px(96), self.px(16)
         for i, (side, x, role) in enumerate((("A", margin, "server"), ("B", w - margin, "client"))):
             active = not s["over"] and s["turn"] == side
@@ -538,7 +540,7 @@ class GameWindow:
                           font=self.font(12, True))
 
     def draw(self) -> None:
-        if self.state is None:
+        if self.state is None or self.canvas.winfo_width() < self.px(100):      # see _draw_players
             return
         self._draw_players()
         c, p, moves = self.canvas, self.px, self.state["moves"]
