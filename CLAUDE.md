@@ -165,7 +165,7 @@ The bot owns its own copy of the engine, so it always knows the truth.
 python -m tcpgame server [--host 127.0.0.1] [--port 5000] [--player human|bot] [options]
 python -m tcpgame client [--host 127.0.0.1] [--port 5000] [--player human|bot] [options]
 options: --time-limit N  --traps on|off --pretend on|off --trap-prob P --pretend-prob P
-         --bot-len N --bot-rwnd N --seed N --script FILE --log-dir DIR
+         --bot-len N --bot-rwnd N --seed N --script FILE --log-dir DIR --ui on|off
 ```
 `--script FILE` feeds human input lines from a file (rehearsal / sample run / e2e tests); each line is
 consumed when it is that player's turn.
@@ -177,6 +177,13 @@ After each move print: the move, a short history table, and the score – never 
 WAIT = gray dotted, cancelled moves = light gray dashed with "(cancelled)", the impossible packet outlined
 in red after resolution, timeouts and score changes annotated at the side. `g` saves and opens the PNG;
 on quit both programs save `timeline_<side>_<timestamp>.png` and a JSON + text log in `--log-dir`.
+
+## Live timeline window
+`--ui on|off` (default: on for a human, off for a bot). `webui.py` serves one page (`webui.html`) on
+127.0.0.1 with the standard library only; the browser opens it after the HELLO exchange. It shows the
+timeline, score, timer and announcements live, and can send the same input lines as the terminal.
+It is only a view: no game logic, and it never shows validity before a scenario is resolved.
+`TCPGAME_NO_OPEN=1` stops the browser from opening (tests). The PNG graph stays as described above.
 
 ## Layout
 ```
@@ -190,6 +197,7 @@ tcpgame/
   cli.py        # human input with timeout (stdin reader thread), display
   bot.py        # auto player
   timeline.py   # matplotlib graph
+  webui.py      # live timeline window (local HTTP server), page in webui.html
   logger.py
 tests/          # pytest: validator, engine scenarios, bot, e2e with scripts
 scripts/demo/   # input scripts for the six graded cases in both modes

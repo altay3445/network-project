@@ -28,6 +28,7 @@ moves alternate.
 | `net.py` | server/client sockets; a reader thread pushes decoded messages into a queue |
 | `cli.py` | text interface, stdin reader thread, `--script` input, game loop, SYNC check |
 | `timeline.py`, `logger.py` | matplotlib timeline graph; text and JSON logs |
+| `webui.py`, `webui.html` | live timeline window in the browser (standard library only) |
 
 **Game loop.** Each program runs one loop:
 
@@ -37,6 +38,14 @@ moves alternate.
 
 Neither the network nor the keyboard ever blocks the other. Every move, local or remote, goes through
 `GameEngine.apply_move(side, move)`.
+
+**Live timeline window.** Each human player also gets a browser window that shows the timeline,
+the score, the remaining time and the announcements, updated after every move. The program serves
+this page to its own player on 127.0.0.1. The page asks for the next state and the program answers
+when something has changed, so a move appears immediately. Moves entered there go through the same
+input path as the terminal. The window contains no game logic, and it is separate from the game
+socket: the two players still communicate only with the messages in Section 2. It receives no
+validity information until a scenario is resolved.
 
 **How to run** (two terminals, server first):
 

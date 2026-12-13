@@ -33,6 +33,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--seed", type=int, default=None)
     p.add_argument("--script", default=None, help="feed human input lines from a file")
     p.add_argument("--log-dir", default="logs")
+    p.add_argument("--ui", choices=["on", "off"], default=None,
+                   help="live timeline window in the browser (default: on for a human, off for a bot)")
     return p
 
 

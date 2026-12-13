@@ -20,7 +20,7 @@ from .bot import Bot
 from .engine import GameEngine, IllegalMove, TurnTimer, other
 from .logger import GameLogger
 from .protocol import (ErrorMsg, Hello, Packet, ProtocolError, Quit, Sync, Timeout, Wait)
-from . import timeline
+from . import timeline, webui
 
 HELP = ("Controls: 'seq ack rwnd len' (e.g. 10 20 100 5) sends a packet · E = ERROR · "
         "W = WAIT (only when your window is closed) · g = graph · s = score · h = history · q = quit")
@@ -77,12 +77,16 @@ class HumanInput:
                 break
             if not line:
                 break
-            self.q.put(line)
+            self.q.put((line, False))
+
+    def submit(self, line: str) -> None:
+        """Input from the live window (called by its HTTP thread); same path as typed input."""
+        self.q.put((line, True))
 
     def poll(self, my_turn: bool):
-        """Return (line, from_script) or (None, False)."""
+        """Return (line, echo) or (None, False). echo = the line is not visible in the terminal yet."""
         try:
-            return self.q.get_nowait(), False
+            return self.q.get_nowait()
         except queue.Empty:
             pass
         while my_turn and self.script and time.monotonic() >= self.pause_until:
@@ -130,8 +134,30 @@ class GameSession:
         self.input = HumanInput(script, use_stdin=True)
         self.timer = TurnTimer(self.time_limit)
         self.turn_started = time.monotonic()
+        self.notices: list = []          # announcements and input errors shown in the live window
+        self.ui: Optional[webui.WebUI] = None
+        if args.ui == "on" or (args.ui is None and self.kind == "human"):
+            try:
+                self.ui = webui.WebUI(self.input.submit)
+            except OSError as e:         # the game must work without the window
+                self.say(f"Live timeline not available: {e}")
 
     # --------------------------------------------------------------- helpers
+    def update_ui(self, over: bool = False) -> None:
+        if self.ui:
+            self.ui.publish(webui.build_state(self.engine, self.side, self.kind, self.peer_kind,
+                                              self.time_limit, self.notices, over),
+                            None if over else self.timer.remaining())
+
+    def notice(self, text: str, kind: str = "info") -> None:
+        """kind: "info" = announcement, "input" = this player's input was refused, "alert" = fault."""
+        self.notices.append({"id": len(self.notices) + 1, "kind": kind, "text": text})
+
+    def refuse(self, text: str) -> None:
+        self.say(f"  ! {text}")
+        self.notice(text, "input")
+        self.update_ui()
+
     def say(self, text: str = "") -> None:
         self.log.log(text)
 
@@ -200,6 +226,10 @@ class GameSession:
         self.say(self.score_line())
         self.timer.restart()
         self.turn_started = time.monotonic()
+        if self.ui:
+            self.update_ui()
+            self.say(f"Live timeline: {self.ui.url}")
+            self.ui.open()
         try:
             while self.running:
                 self.step()
@@ -243,9 +273,9 @@ class GameSession:
         if self.need_prompt:
             self.need_prompt = False
             self.prompt()
-        line, from_script = self.input.poll(my_turn)
+        line, echo = self.input.poll(my_turn)
         if line is not None:
-            if from_script:
+            if echo:
                 self.out(line.strip())
             self.handle_line(line)
             if self.running:
@@ -257,7 +287,7 @@ class GameSession:
         if k == "empty":
             return
         if k == "invalid":
-            self.say(f"  ! {cmd[1]}")
+            self.refuse(cmd[1])
             return
         if k == "help":
             self.say(HELP)
@@ -279,7 +309,7 @@ class GameSession:
         if not allow_moves:
             return
         if self.engine.turn != self.side:
-            self.say(f"  ! not your turn – waiting for {self.peer}")
+            self.refuse(f"not your turn – waiting for {self.peer}")
             return
         if k == "packet":
             self.local_move(cmd[1])
@@ -293,7 +323,7 @@ class GameSession:
         try:
             events = self.engine.apply_move(self.side, move)
         except IllegalMove as e:
-            self.say(f"  ! not allowed: {e}")
+            self.refuse(f"not allowed: {e}")
             return
         self.conn.send(move)
         self.after_move(self.side, events)
@@ -302,14 +332,18 @@ class GameSession:
         if msg is None:
             if self.running:
                 self.say(f"\nConnection to {self.peer} closed.")
+                self.notice(f"Connection to {self.peer} closed.", "alert")
             self.running = False
             return
         if isinstance(msg, ProtocolError):
             self.say(f"\n  ! protocol fault: undecodable message from {self.peer} ({msg}) – ignored")
+            self.notice(f"Protocol fault: undecodable message from {self.peer} – ignored", "alert")
+            self.update_ui()
             self.need_prompt = True
             return
         if isinstance(msg, Quit):
             self.say(f"\n{self.peer} quit the game.")
+            self.notice(f"{self.peer} quit the game.")
             self.running = False
             return
         if isinstance(msg, Sync):
@@ -324,6 +358,8 @@ class GameSession:
             except IllegalMove as e:
                 # FAQ: handle gracefully – log it, ignore it, tell the user.
                 self.say(f"\n  ! protocol fault: {self.peer} sent {msg!r} out of turn/not allowed ({e}) – ignored")
+                self.notice(f"Protocol fault: {self.peer} sent a message out of turn – ignored", "alert")
+                self.update_ui()
                 self.need_prompt = True
                 return
             self.after_move(self.peer, events)
@@ -339,6 +375,7 @@ class GameSession:
         self.say(f"\n--> move #{m.n} {arrow}  {desc}")
         for ev in events:
             self.log.event(ev.kind, ev.text, ev.score)
+            self.notice(ev.text)
             if ev.kind == "timeout":
                 self.say(f"*** {ev.text}")
             else:
@@ -356,6 +393,7 @@ class GameSession:
         self.turn_started = time.monotonic()
         self.warned = False
         self.need_prompt = True
+        self.update_ui()
 
     def check_syncs(self) -> None:
         for n in list(self.peer_syncs):
@@ -367,6 +405,8 @@ class GameSession:
                     self.say("!" * 72)
                     self.say(f"!!! SCORE/STATE MISMATCH after move {n}: mine {mine}, {self.peer}'s {theirs}")
                     self.say("!" * 72)
+                    self.notice(f"SCORE/STATE MISMATCH after move {n}", "alert")
+                    self.update_ui()
                 else:
                     self.log.log(f"SYNC ok after move {n}: score {mine[0]} hash {mine[1]}", show=False)
 
@@ -387,3 +427,6 @@ class GameSession:
         self.say(f"Log saved: {self.log.save_json(self.engine, meta)} and {self.log.text_path}")
         self.log.close()
         self.conn.close()
+        if self.ui:
+            self.update_ui(over=True)
+            self.ui.close()

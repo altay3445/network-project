@@ -5,6 +5,7 @@ import re
 import socket
 import subprocess
 import sys
+import threading
 import time
 
 import pytest
@@ -31,9 +32,15 @@ def run_game(server_args, client_args, tmp_path, timeout=90):
     cli = subprocess.Popen([sys.executable, "-m", "tcpgame", "client", *common, *client_args],
                            cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    # Read both outputs at the same time: a full, unread pipe would block the program that prints.
+    srv_out = []
+    reader = threading.Thread(target=lambda: srv_out.append(srv.communicate()[0]), daemon=True)
+    reader.start()
     try:
         out_c, _ = cli.communicate(timeout=timeout)
-        out_s, _ = srv.communicate(timeout=15)
+        reader.join(15)
+        assert srv_out, "the server did not exit after the client"
+        out_s = srv_out[0]
     finally:
         for p in (srv, cli):
             if p.poll() is None:
