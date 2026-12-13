@@ -93,11 +93,6 @@ and play every demo script (about 40 s).
 
 `scripts/demo/` holds input scripts for all six graded cases in auto mode and two-player mode, plus a
 full sample run that covers all six cases in one game. See [scripts/demo/README.md](scripts/demo/README.md).
-To regenerate the sample run used in the report (output goes to `docs/sample_run/`):
-
-```bash
-python scripts/run_sample.py
-```
 
 ## Design summary
 
@@ -122,12 +117,3 @@ tcpgame/
   (including the 1-byte zero-window probe), Go-Back-N cumulative ack, and the rwnd rule.
 - **rwnd = 0:** the side that cannot send WAITs without penalty. The side that closed the window
   must send the window update and gets the time penalty if it does not.
-
-See `docs/report.pdf` for the full report.
-
-## Building the submission
-
-```bash
-python make_submission.py      # -> dist/tcpgame_source.zip
-```
-# network-project

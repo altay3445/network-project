@@ -1,4 +1,4 @@
-# Demo Komutları (kişisel not – teslim zip'ine girmez)
+# Demo Komutları (kişisel not)
 
 ## 0. Hazırlık (her terminalde bir kez)
 
