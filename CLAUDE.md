@@ -178,12 +178,14 @@ WAIT = gray dotted, cancelled moves = light gray dashed with "(cancelled)", the 
 in red after resolution, timeouts and score changes annotated at the side. `g` saves and opens the PNG;
 on quit both programs save `timeline_<side>_<timestamp>.png` and a JSON + text log in `--log-dir`.
 
-## Live timeline window
-`--ui on|off` (default: on for a human, off for a bot). `webui.py` serves one page (`webui.html`) on
-127.0.0.1 with the standard library only; the browser opens it after the HELLO exchange. It shows the
-timeline, score, timer and announcements live, and can send the same input lines as the terminal.
+## Game window
+`--ui on|off` (default: on for a human, off for a bot). `gui.py` is a tkinter window that opens when
+the two programs are connected. It shows the timeline, score, timer and announcements live, and sends
+the same input lines as the terminal, which keeps working next to it.
 It is only a view: no game logic, and it never shows validity before a scenario is resolved.
-`TCPGAME_NO_OPEN=1` stops the browser from opening (tests). The PNG graph stays as described above.
+tkinter needs the main thread, so the game loop runs in a second thread; they talk through queues.
+Pillow (installed with matplotlib) draws the arrows. `TCPGAME_NO_OPEN=1` disables the window (tests).
+The PNG graph stays as described above.
 
 ## Layout
 ```
@@ -197,7 +199,7 @@ tcpgame/
   cli.py        # human input with timeout (stdin reader thread), display
   bot.py        # auto player
   timeline.py   # matplotlib graph
-  webui.py      # live timeline window (local HTTP server), page in webui.html
+  gui.py        # game window (tkinter)
   logger.py
 tests/          # pytest: validator, engine scenarios, bot, e2e with scripts
 scripts/demo/   # input scripts for the six graded cases in both modes

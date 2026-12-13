@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 
 from . import net
@@ -34,8 +35,22 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--script", default=None, help="feed human input lines from a file")
     p.add_argument("--log-dir", default="logs")
     p.add_argument("--ui", choices=["on", "off"], default=None,
-                   help="live timeline window in the browser (default: on for a human, off for a bot)")
+                   help="game window (default: on for a human, off for a bot)")
     return p
+
+
+def open_window(args, session):
+    """The game window, or None for terminal-only play (the terminal always works as well)."""
+    wanted = args.ui == "on" or (args.ui is None and args.player == "human")
+    if not wanted or os.environ.get("TCPGAME_NO_OPEN"):
+        return None
+    try:
+        from .gui import GameWindow
+        return GameWindow(session.input.submit, session.side,
+                          same_pc=session.conn.peer.startswith(("127.", "localhost")))
+    except Exception as e:  # no tkinter or no display: the game must still be playable
+        print(f"Game window not available ({e}) – continuing in the terminal.", file=sys.stderr)
+        return None
 
 
 def main(argv=None) -> int:
@@ -56,7 +71,9 @@ def main(argv=None) -> int:
         print(f"Network error: {e}", file=sys.stderr)
         return 1
     print(f"Connected to {conn.peer}.", flush=True)
-    return GameSession(side, conn, args).run()
+    session = GameSession(side, conn, args)
+    session.ui = open_window(args, session)
+    return session.ui.run(session.run) if session.ui else session.run()
 
 
 if __name__ == "__main__":

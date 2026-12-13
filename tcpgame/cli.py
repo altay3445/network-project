@@ -20,7 +20,7 @@ from .bot import Bot
 from .engine import GameEngine, IllegalMove, TurnTimer, other
 from .logger import GameLogger
 from .protocol import (ErrorMsg, Hello, Packet, ProtocolError, Quit, Sync, Timeout, Wait)
-from . import timeline, webui
+from . import timeline
 
 HELP = ("Controls: 'seq ack rwnd len' (e.g. 10 20 100 5) sends a packet · E = ERROR · "
         "W = WAIT (only when your window is closed) · g = graph · s = score · h = history · q = quit")
@@ -80,7 +80,7 @@ class HumanInput:
             self.q.put((line, False))
 
     def submit(self, line: str) -> None:
-        """Input from the live window (called by its HTTP thread); same path as typed input."""
+        """Input from the game window (called by its thread); same path as typed input."""
         self.q.put((line, True))
 
     def poll(self, my_turn: bool):
@@ -134,19 +134,15 @@ class GameSession:
         self.input = HumanInput(script, use_stdin=True)
         self.timer = TurnTimer(self.time_limit)
         self.turn_started = time.monotonic()
-        self.notices: list = []          # announcements and input errors shown in the live window
-        self.ui: Optional[webui.WebUI] = None
-        if args.ui == "on" or (args.ui is None and self.kind == "human"):
-            try:
-                self.ui = webui.WebUI(self.input.submit)
-            except OSError as e:         # the game must work without the window
-                self.say(f"Live timeline not available: {e}")
+        self.notices: list = []          # announcements and input errors shown in the window
+        self.ui = None                   # the GameWindow (gui.py), set by __main__ if there is one
 
     # --------------------------------------------------------------- helpers
     def update_ui(self, over: bool = False) -> None:
         if self.ui:
-            self.ui.publish(webui.build_state(self.engine, self.side, self.kind, self.peer_kind,
-                                              self.time_limit, self.notices, over),
+            from .gui import build_state  # here, so that terminal-only play does not need tkinter
+            self.ui.publish(build_state(self.engine, self.side, self.kind, self.peer_kind,
+                                        self.time_limit, self.notices, over),
                             None if over else self.timer.remaining())
 
     def notice(self, text: str, kind: str = "info") -> None:
@@ -226,10 +222,7 @@ class GameSession:
         self.say(self.score_line())
         self.timer.restart()
         self.turn_started = time.monotonic()
-        if self.ui:
-            self.update_ui()
-            self.say(f"Live timeline: {self.ui.url}")
-            self.ui.open()
+        self.update_ui()
         try:
             while self.running:
                 self.step()
@@ -427,6 +420,6 @@ class GameSession:
         self.say(f"Log saved: {self.log.save_json(self.engine, meta)} and {self.log.text_path}")
         self.log.close()
         self.conn.close()
+        self.update_ui(over=True)
         if self.ui:
-            self.update_ui(over=True)
-            self.ui.close()
+            self.out("Close the game window to end the program.")

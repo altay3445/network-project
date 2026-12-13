@@ -37,13 +37,14 @@ python -m tcpgame client
 
 Either side can be the bot, for example `server` as a human and `client --player bot`.
 
-### Live timeline window
+### Game window
 
-Each human player gets a live window in the browser. It opens by itself when the two programs are
-connected; the address is also printed in the terminal (`Live timeline: http://127.0.0.1:...`).
+Each human player gets a window (tkinter). It opens by itself when the two programs are connected.
 The timeline, score and remaining time update after every move. Moves can be entered in the window
-or in the terminal, and both always show the same game. It needs no extra package and no internet.
+or in the terminal, and both always show the same game. If both players use the same computer, the
+two windows open side by side. After the game the window shows the final result until it is closed.
 Use `--ui off` to play in the terminal only, or `--ui on` to open a window for the bot's side too.
+tkinter comes with the normal Python installer (on Linux: `sudo apt install python3-tk`).
 
 ### Options
 
@@ -60,7 +61,7 @@ Use `--ui off` to play in the terminal only, or `--ui on` to open a window for t
 | `--seed N` | none | random seed for reproducible bot behaviour |
 | `--script FILE` | none | read the human's input lines from a file (one line per turn) |
 | `--log-dir DIR` | logs | where logs and timeline PNGs are written |
-| `--ui on\|off` | on for a human, off for a bot | live timeline window in the browser |
+| `--ui on\|off` | on for a human, off for a bot | game window |
 
 ### Controls (human player)
 
@@ -84,7 +85,7 @@ On quit, each program saves `timeline_<side>_<time>.png`, `game_<side>_<time>.js
 python -m pytest -q
 ```
 
-The suite has unit tests for the protocol, validator, engine, Rule 3, the live window and the bot (including a 500-move
+The suite has unit tests for the protocol, validator, engine, Rule 3, the game window and the bot (including a 500-move
 bot-vs-bot soak test). It also has end-to-end tests that start a real server and client as subprocesses
 and play every demo script (about 40 s).
 
@@ -110,8 +111,7 @@ tcpgame/
   net.py        server/client socket, reader thread -> queue
   cli.py        text UI, stdin reader thread, script input, game loop, SYNC check
   timeline.py   matplotlib timeline graph (PNG)
-  webui.py      live timeline window: local HTTP server (standard library only)
-  webui.html    the page shown in that window
+  gui.py        game window (tkinter): live timeline, score, timer, move form
   logger.py     text + JSON logs
 ```
 
