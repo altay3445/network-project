@@ -1,0 +1,888 @@
+{
+  "meta": {
+    "side": "B",
+    "player": "human",
+    "peer_kind": "human",
+    "time_limit": 3.0,
+    "sync_mismatches": 0,
+    "args": {
+      "role": "client",
+      "host": "127.0.0.1",
+      "port": 63931,
+      "player": "human",
+      "time_limit": 60,
+      "traps": "on",
+      "pretend": "on",
+      "trap_prob": 0.2,
+      "pretend_prob": 0.2,
+      "bot_len": 10,
+      "bot_rwnd": 100,
+      "seed": null,
+      "script": "/Users/altayaydogan/Desktop/network-project/scripts/demo/full_sample_B.txt",
+      "log_dir": "/Users/altayaydogan/Desktop/network-project/docs/sample_run"
+    }
+  },
+  "final_score": [
+    -1,
+    -1
+  ],
+  "state_hash": "37448c06c7a91fd0",
+  "moves": [
+    {
+      "n": 1,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 0,
+      "ack": 0,
+      "rwnd": 100,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 2,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 0,
+      "ack": 10,
+      "rwnd": 100,
+      "length": 20,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 3,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 10,
+      "ack": 20,
+      "rwnd": 100,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 4,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 20,
+      "ack": 20,
+      "rwnd": 100,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 5,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 20,
+      "ack": 30,
+      "rwnd": 100,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 6,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 30,
+      "ack": 20,
+      "rwnd": 100,
+      "length": 5,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 7,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 30,
+      "ack": 35,
+      "rwnd": 100,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 8,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 35,
+      "ack": 20,
+      "rwnd": 100,
+      "length": 5,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 9,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 40,
+      "ack": 40,
+      "rwnd": 100,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 10,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 40,
+      "ack": 20,
+      "rwnd": 100,
+      "length": 5,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 11,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 20,
+      "ack": 45,
+      "rwnd": 100,
+      "length": 10,
+      "retransmission": true,
+      "probe": false,
+      "fast_retransmit": true,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 12,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 45,
+      "ack": 30,
+      "rwnd": 100,
+      "length": 5,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 13,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 30,
+      "ack": 50,
+      "rwnd": 100,
+      "length": 10,
+      "retransmission": true,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 14,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 50,
+      "ack": 40,
+      "rwnd": 100,
+      "length": 5,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 15,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 40,
+      "ack": 55,
+      "rwnd": 100,
+      "length": 10,
+      "retransmission": true,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 16,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 55,
+      "ack": 50,
+      "rwnd": 100,
+      "length": 5,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 17,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 50,
+      "ack": 60,
+      "rwnd": 100,
+      "length": 80,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 18,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 60,
+      "ack": 130,
+      "rwnd": 20,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 19,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 130,
+      "ack": 70,
+      "rwnd": 100,
+      "length": 20,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 20,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 70,
+      "ack": 150,
+      "rwnd": 0,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 21,
+      "side": "A",
+      "kind": "WAIT",
+      "seq": null,
+      "ack": null,
+      "rwnd": null,
+      "length": null,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 22,
+      "side": "B",
+      "kind": "TIMEOUT",
+      "seq": null,
+      "ack": null,
+      "rwnd": null,
+      "length": null,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "timeout: B −1",
+      "score_after": [
+        0,
+        -1
+      ],
+      "score_delta": {
+        "B": -1
+      }
+    },
+    {
+      "n": 23,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 80,
+      "ack": 150,
+      "rwnd": 60,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        -1
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 24,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 150,
+      "ack": 90,
+      "rwnd": 100,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        -1
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 25,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 90,
+      "ack": 170,
+      "rwnd": 60,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": true,
+      "impossible": true,
+      "reason": "check 4 (acknowledgment): ack=170 acknowledges bytes B never received in order; highest possible ack is 160 (possible acks: 150, 160)",
+      "note": "",
+      "score_after": [
+        0,
+        -1
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 26,
+      "side": "A",
+      "kind": "ERROR",
+      "seq": null,
+      "ack": null,
+      "rwnd": null,
+      "length": null,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "Scenario 1: A +1",
+      "score_after": [
+        1,
+        -1
+      ],
+      "score_delta": {
+        "A": 1
+      }
+    },
+    {
+      "n": 27,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 90,
+      "ack": 160,
+      "rwnd": 60,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        1,
+        -1
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 28,
+      "side": "A",
+      "kind": "ERROR",
+      "seq": null,
+      "ack": null,
+      "rwnd": null,
+      "length": null,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "wrong ERROR: A −1",
+      "score_after": [
+        0,
+        -1
+      ],
+      "score_delta": {
+        "A": -1
+      }
+    },
+    {
+      "n": 29,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 160,
+      "ack": 100,
+      "rwnd": 100,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        -1
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 30,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 100,
+      "ack": 170,
+      "rwnd": 30,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": true,
+      "impossible": true,
+      "reason": "check 5 (rwnd): rwnd 30 < 50: B's rwnd was 60 and it received 10 bytes",
+      "note": "",
+      "score_after": [
+        0,
+        -1
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 31,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 170,
+      "ack": 110,
+      "rwnd": 100,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": true,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        -1
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 32,
+      "side": "B",
+      "kind": "ERROR",
+      "seq": null,
+      "ack": null,
+      "rwnd": null,
+      "length": null,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "Scenario 2: B +1",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {
+        "B": 1
+      }
+    },
+    {
+      "n": 33,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 100,
+      "ack": 170,
+      "rwnd": 60,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 34,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 170,
+      "ack": 105,
+      "rwnd": 100,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": true,
+      "impossible": true,
+      "reason": "check 4 (acknowledgment): ack=105 is not on a packet boundary of the in-order data (possible acks: 100, 110)",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 35,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 110,
+      "ack": 180,
+      "rwnd": 60,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": true,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        0,
+        0
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 36,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 180,
+      "ack": 120,
+      "rwnd": 100,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": true,
+      "impossible": false,
+      "reason": "",
+      "note": "Scenario 3: A −1, B −1",
+      "score_after": [
+        -1,
+        -1
+      ],
+      "score_delta": {
+        "A": -1,
+        "B": -1
+      }
+    },
+    {
+      "n": 37,
+      "side": "A",
+      "kind": "PKT",
+      "seq": 170,
+      "ack": 110,
+      "rwnd": 100,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        -1,
+        -1
+      ],
+      "score_delta": {}
+    },
+    {
+      "n": 38,
+      "side": "B",
+      "kind": "PKT",
+      "seq": 110,
+      "ack": 180,
+      "rwnd": 60,
+      "length": 10,
+      "retransmission": false,
+      "probe": false,
+      "fast_retransmit": false,
+      "cancelled": false,
+      "impossible": false,
+      "reason": "",
+      "note": "",
+      "score_after": [
+        -1,
+        -1
+      ],
+      "score_delta": {}
+    }
+  ],
+  "events": [
+    {
+      "time": 1795787487.6665778,
+      "kind": "timeout",
+      "text": "Time limit exceeded: B must send and did not respond in time. B loses 1 point; it is still B's turn.",
+      "score": [
+        0,
+        -1
+      ]
+    },
+    {
+      "time": 1795787488.885785,
+      "kind": "scenario1",
+      "text": "Scenario 1 – A caught the error: packet #25 from B was impossible. A gains 1 point. Reason: check 4 (acknowledgment): ack=170 acknowledges bytes B never received in order; highest possible ack is 160 (possible acks: 150, 160). Cancelled: #25. B sends again from the last valid state.",
+      "score": [
+        1,
+        -1
+      ]
+    },
+    {
+      "time": 1795787489.005985,
+      "kind": "wrong_error",
+      "text": "Wrong ERROR by A: no impossible packet was sent. A loses 1 point; the ERROR is void and A must now send a proper packet.",
+      "score": [
+        0,
+        -1
+      ]
+    },
+    {
+      "time": 1795787489.2480168,
+      "kind": "scenario2",
+      "text": "Scenario 2 – A missed the error and B reported it: packet #30 from B was impossible. B gains 1 point. Reason: check 5 (rwnd): rwnd 30 < 50: B's rwnd was 60 and it received 10 bytes. Cancelled: #30–#31. B sends again from the last valid state.",
+      "score": [
+        0,
+        0
+      ]
+    },
+    {
+      "time": 1795787489.4803772,
+      "kind": "scenario3",
+      "text": "Scenario 3 – nobody noticed: packet #34 from A was impossible. A and B both lose 1 point. Reason: check 4 (acknowledgment): ack=105 is not on a packet boundary of the in-order data (possible acks: 100, 110). Cancelled: #34–#36. A sends again from the last valid state.",
+      "score": [
+        -1,
+        -1
+      ]
+    }
+  ]
+}
